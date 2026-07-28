@@ -20,7 +20,7 @@ export interface SeedRecipe {
 }
 
 export interface SeedData {
-	game: { name: string; link: string }
+	game: { name: string; link: string; attributeKeys?: string[] }
 	items: SeedItem[]
 	benches: SeedBench[]
 	recipes: SeedRecipe[]
@@ -29,7 +29,8 @@ export interface SeedData {
 export const noMansSkySeed: SeedData = {
 	game: {
 		name: 'No Man\'s Sky',
-		link: 'https://nomanssky.fandom.com/wiki/Resource'
+		link: 'https://nomanssky.fandom.com/wiki/Resource',
+		attributeKeys: ['value']
 	},
 	items: [
 		// Fuel

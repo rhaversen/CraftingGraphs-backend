@@ -11,7 +11,7 @@ import { noMansSkySeed, type SeedData } from './noMansSky.js'
 async function seedGame (data: SeedData) {
 	const game = await Game.findOneAndUpdate(
 		{ name: data.game.name },
-		{ $set: { name: data.game.name, link: data.game.link } },
+		{ $set: { name: data.game.name, link: data.game.link, attributeKeys: data.game.attributeKeys ?? [] } },
 		{ upsert: true, returnDocument: 'after' }
 	)
 	if (game === null) {
