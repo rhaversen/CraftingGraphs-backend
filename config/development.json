@@ -1,0 +1,18 @@
+{
+	"expressPort": 3001,
+	"cors": {
+		"origin": "*"
+	},
+	"mongoose": {
+		"retrySettings": {
+			"maxAttempts": 5,
+			"interval": 5000
+		},
+		"options": {
+			"retryWrites": "true",
+			"w": "majority",
+			"appName": "craftinggraphs",
+			"autoIndex": true
+		}
+	}
+}
