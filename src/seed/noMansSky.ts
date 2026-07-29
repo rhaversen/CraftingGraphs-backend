@@ -5,7 +5,7 @@ export interface SeedItem {
 
 export interface SeedBench {
 	name: string
-	inputCount?: number
+	inputs?: { category?: string | null; required?: boolean }[]
 }
 
 export interface SeedRecipeSlot {
@@ -138,12 +138,12 @@ export const noMansSkySeed: SeedData = {
 		{ name: 'Ferrite Dust', attributes: { value: '14' } }
 	],
 	benches: [
-		{ name: 'Portable Refiner', inputCount: 1 },
-		{ name: 'Medium Refiner', inputCount: 2 },
-		{ name: 'Large Refiner', inputCount: 3 },
-		{ name: 'Personal Refiner', inputCount: 1 },
-		{ name: 'Personal Refiner Mk 2', inputCount: 1 },
-		{ name: 'Crafting Table', inputCount: 2 }
+		{ name: 'Portable Refiner', inputs: [{ required: true }] },
+		{ name: 'Medium Refiner', inputs: [{ required: true }, { required: true }] },
+		{ name: 'Large Refiner', inputs: [{ required: true }, { required: true }, { required: true }] },
+		{ name: 'Personal Refiner', inputs: [{ required: true }] },
+		{ name: 'Personal Refiner Mk 2', inputs: [{ required: true }] },
+		{ name: 'Crafting Table', inputs: [{ required: true }, { required: true }] }
 	],
 	recipes: [
 		// --- Portable Refiner (1-input recipes) ---

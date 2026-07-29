@@ -38,7 +38,7 @@ async function seedBenches (data: SeedData, gameId: Types.ObjectId) {
 	for (const bench of data.benches) {
 		await Bench.findOneAndUpdate(
 			{ name: bench.name, gameId: gameIdStr },
-			{ $set: { name: bench.name, inputCount: bench.inputCount ?? null, gameId: gameIdStr } },
+			{ $set: { name: bench.name, inputs: bench.inputs ?? [], gameId: gameIdStr } },
 			{ upsert: true }
 		)
 	}

@@ -8,6 +8,7 @@ export const attributesSchema = z.record(
 export const createItemSchema = z.object({
 	name: z.string().min(1).max(200).nullish(),
 	attributes: attributesSchema.default({}),
+	category: z.string().max(200).nullish(),
 	gameId: z.string().min(1)
 })
 

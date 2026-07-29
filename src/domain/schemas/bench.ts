@@ -1,8 +1,13 @@
 import { z } from 'zod'
 
+export const benchInputSchema = z.object({
+	category: z.string().max(200).nullish(),
+	required: z.boolean().default(false)
+})
+
 export const createBenchSchema = z.object({
 	name: z.string().min(1).max(200).nullish(),
-	inputCount: z.number().int().min(0).nullish(),
+	inputs: z.array(benchInputSchema).default([]),
 	gameId: z.string().min(1)
 })
 
